@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermax Site Audit Dashboard</title>
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="vendor/chart.umd.min.js"></script>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">Thermax<span>Site audit</span></div>
+  <nav aria-label="Sections"><a href="#top">Overview</a><a href="#charts">Charts</a><a href="#statusBox">TCA entry status</a><a href="#results">Checkpoint results</a></nav>
+  <section id="savedBox"><h2>Saved files</h2><p id="store"></p><div id="saved"></div></section>
+</aside>
+<div class="page" id="top">
+<header>
+  <h1>Thermax site audit dashboard</h1>
+  <label style="color:inherit">Upload audit files (.xlsx, .xls, .csv)<br>
+    <input type="file" id="file" accept=".xlsx,.xls,.csv" multiple></label>
+</header>
+<main>
+  <p id="msg" role="alert"></p>
+  
+  <div id="empty" class="panel">
+    <h2>Please upload your data file to populate the dashboard</h2>
+    <p>Choose one or more Site Audit Report files. Select several together to compare regions and sites. You can also select an updated Service TCA list to refresh the filters.</p>
+  </div>
+  <div class="filters" id="filters" style="margin-top:14px"></div>
+  <div id="dash" hidden>
+    <div class="kpis" id="kpis"></div>
+    <div class="charts" id="charts">
+      <section class="panel"><h2>Adherence % by region</h2><div class="box"><canvas id="cRegion"></canvas></div></section>
+      <section class="panel"><h2>Adherence % by stage</h2><div class="box"><canvas id="cStage"></canvas></div></section>
+      <section class="panel"><h2>Check results by severity</h2><div class="box"><canvas id="cSev"></canvas></div></section>
+    </div>
+    <section class="panel" id="statusBox" style="margin-bottom:14px"><h2>TCA data entry status</h2><div class="scroll" id="status"></div></section>
+    <section class="panel" id="results"><h2>Checkpoint results</h2><label style="display:block;max-width:180px;margin-bottom:10px">Show Yes / No<select id="ans"><option value="">All</option><option value="YES">Yes</option><option value="NO">No</option></select></label><div class="scroll" id="fails"></div></section>
+  </div>
+</main>
+</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
