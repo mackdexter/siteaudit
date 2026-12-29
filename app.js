@@ -106,7 +106,13 @@ async function rebuild(){
         if (got.length){ byAudit.set(got[0].audit, got); found = true; kind.set(f.name, 'Audit report'); } // same Audit ID counts once
       });
       if (!found) skipped.push(f.name + ' (no "Points to Check" table)');
-    } catch { skipped.push(f.name + ' (could not be read)'); }
+    } catch (err) {
+      const why = typeof XLSX === 'undefined' ? 'the Excel library did not load; check that the vendor folder was deployed'
+        : /password|encrypt/i.test(err.message) ? 'the file is password-protected or encrypted; save an unprotected copy'
+        : err.message;
+      console.error(f.name, err);
+      skipped.push(f.name + ' (could not be read: ' + why + ')');
+    }
   }
   rows = [...byAudit.values()].flat();
   // Match each audit to the TCA list so region and DM spellings stay consistent
